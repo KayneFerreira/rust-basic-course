@@ -5,18 +5,19 @@ use std::io;
 fn _start(opt: u8) {
     match opt {
         1 => topics::types::_run(),
-        2 => topics::strings::_run(),
-        3 => topics::variables::_run(),
-        4 => topics::conditionals::_run(),
-        5 => topics::loops::_run(),
-        6 => topics::arrays::_run(),
-        7 => topics::vecs::_run(),
-        8 => topics::hash_maps::_run(),
-        9 => topics::structs::_run(),
-        10 => topics::traits::_run(),
-        11 => topics::enums::_run(),
-        12 => topics::option_result::_run(),
-        13 => topics::ownership_borrowing::_run(),
+        2 => topics::variables::_run(),
+        3 => topics::conditionals::_run(),
+        4 => topics::loops::_run(),
+        5 => topics::ownership_borrowing::_run(),
+        6 => topics::strings::_run(),
+        7 => topics::tuples::_run(),
+        8 => topics::arrays::_run(),
+        9 => topics::vecs::_run(),
+        10 => topics::hash_maps::_run(),
+        11 => topics::structs::_run(),
+        12 => topics::traits::_run(),
+        13 => topics::enums::_run(),
+        14 => topics::option_result::_run(),
         _ => println!("Opção inválida! "),
     }
 }
@@ -26,18 +27,19 @@ fn _options_menu() {
     print!("
     | ==========================
     |  1. Types
-    |  2. Strings
-    |  3. Variables
-    |  4. Conditionals
-    |  5. Loops
-    |  6. Arrays
-    |  7. Vecs
-    |  8. Hash Maps
-    |  9. Structs
-    |  10. Traits
-    |  11. Enums
-    |  12. Option/Result
-    |  13. Ownership/Borrowing
+    |  2. Variables
+    |  3. Conditionals
+    |  4. Loops
+    |  5. Ownership/Borrowing
+    |  6. Strings
+    |  7. Tuples
+    |  8. Arrays
+    |  9. Vecs
+    |  10. Hash Maps
+    |  11. Structs
+    |  12. Traits
+    |  13. Enums
+    |  14. Option/Result
     | ==========================
     ");
 }
@@ -67,7 +69,7 @@ fn _wrapper(opt: u8) {
     _start(opt);
     print!("
         |------------------------------------|
-        |---<[        MODULE END        ]>---|
+        |---<[        MODULE .END       ]>---|
         |------------------------------------|
         ");
 }

@@ -4,7 +4,7 @@ pub fn _run() {
         |------------------------------------|\n\n");
 
     /*
-     * VARABLES AND TYPES
+     * VARABLES
      * PS: variáveis criadas com underscore no início, ignoram a condição de "unused"
      */
 

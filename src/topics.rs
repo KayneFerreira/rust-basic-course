@@ -1,8 +1,10 @@
 pub mod types;
 pub mod variables;
-pub mod strings;
 pub mod conditionals;
 pub mod loops;
+pub mod ownership_borrowing;
+pub mod strings;
+pub mod tuples;
 pub mod arrays;
 pub mod vecs;
 pub mod hash_maps;
@@ -10,4 +12,3 @@ pub mod structs;
 pub mod traits;
 pub mod enums;
 pub mod option_result;
-pub mod ownership_borrowing;

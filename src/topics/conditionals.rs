@@ -57,7 +57,6 @@ pub fn _run() {
     println!("Double: {}", n*2);
 
     _operators();
-
 }
 
 

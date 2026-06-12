@@ -4,24 +4,28 @@ pub fn _run() {
         |------------------------------------|\n\n");
 
     // VECTORS (ARRAY LISTS)
-    let mut _v1: Vec<i32> = Vec::new();   // vetor vazio
+    let mut _v1: Vec<i32> = Vec::new();   // novo vetor vazio
 
-    let mut v2 = vec![1, 2, 3];     // vetor com valores
+    let mut v2 = vec![1, 2, 3, 4, 5];     // vetor com valores
 
-    v2.push(4);     // adiciona o valor ao fim da lista
-    v2.pop();       // remove o ultimo valor
-    v2.remove(1);   // remove o elemento do índice '1'
-    v2.is_empty();  // verifica se está vazio e retorna um bool
-    v2.len();       // retorna o tamanho da lista
+    // Os métodos não precisam de uma variável para armazenar seu retorno.
+    // Os exemplos a seguir utilizam variaveis para fins demonstrativos.
+    //
+    let _return_value = v2.push(6);     // adiciona o valor ao fim da lista
+    let _return_value = v2.pop();       // remove o ultimo valor
+    let _return_value = v2.remove(1);   // remove o elemento do índice '1'
+    let _return_value = v2.is_empty();  // verifica se está vazio e retorna um bool
+    let _return_value = v2.len();       // retorna o tamanho da lista
+    let _return_value = v2.get(1);      // pega o valor no indice determinado
     for x in &v2 {  // itera sobre as referencias do vetor
-        println!("Iteration: {}" ,x);
+        println!("Iteração: {}" ,x);
     }
 
-    println!("Is vector empty: {}", v2.is_empty());
-    println!("Vector length: {}", v2.len());
+    println!("Vetor vazio: {}", v2.is_empty());
+    println!("Tamanho do vetor: {}", v2.len());
 
     v2.clear();     // limpa o vetor
-    println!("Cleaning vector...");
+    println!("Limpando vetor...");
 
-    println!("Is vector empty: {}", v2.is_empty());
+    println!("Vetor vazio: {}", v2.is_empty());
 }
