@@ -1,7 +1,8 @@
-pub fn _run() {
-    print!("
-        |-----[  OWNERSHIP & BORROWING ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
+
+pub fn run() {
+    title("OWNERSHIP & BORROWING");
+    separator();
 
     /*
      * OWNERSHIP & BORROWING
@@ -24,20 +25,22 @@ pub fn _run() {
     // y é uma cópia de x e possuem endereços diferentes;
     println!("Valor de x: {} -> Endereço de x: {:p}", x, &x);
     println!("Valor de y: {} -> Endereço de y: {:p}", y, &y);
+    separator();
 
 
     // REFERENCE
-    println!("\n< REFERENCE >");
+    println!("< REFERENCE >");
     let a: i32 = 20;
     let b: &i32 = &a;   // referência de a
 
     // b é uma referência de a, portanto possuem o mesmo endereço;
     println!("Valor de a: {} -> Endereço de a: {:p}", a, &a);
     println!("Valor de b: {} -> Endereço de b: {:p}", b, b);    // como b já é uma referência, não precisa do ponteiro "&"
+    separator();
 
 
     // DEREFERENCE
-    println!("\n< DEREFERENCE >");
+    println!("< DEREFERENCE >");
     let h: i32 = 100;   // nova variável
     let j: &i32 = &h;   // aponta para h
     let k: &i32 = j;    // aponta para j que aponta para h
@@ -51,10 +54,9 @@ pub fn _run() {
     println!("Valor de k: {} -> Endereço de k: {:p}", k, k);
     println!("Valor de b: {} -> Endereço de b: {:p}", b, &b);
 
-
     let w: i32 = 300;
     let mut r: &i32 = &w;
-    println!("\nValor original da referência r: {}", r);
+    println!("Valor original da referência r: {}", r);
 
     // r é uma variável mutável que guarda uma referência imutável.
     // Inicialmente aponta para w e depois é reatribuída para apontar
@@ -62,7 +64,7 @@ pub fn _run() {
     r = &500;
     println!("Valor original de w: {}", w);
     println!("Valor alterado da referência r: {}", r);
-
+    separator();
 
     // Uma variável não pode ser alterada enquanto ela for referenciada.
     //
@@ -87,7 +89,7 @@ pub fn _run() {
     //      (&mut) permitem modificar o valor da variável original através delas;
     // - Ao passar uma referência mutável (&mut) como parâmetro para uma função, o valor
     //      da variável original que foi referenciada pode ser alterado de dentro da função;
-    println!("\n< MUTABLE BORROWING > ");
+    topic("MUTABLE BORROWING");
 
     let mut start_value: i32 = 20;
     println!("Valor original: {} -> Endereço: {:p}", start_value, &start_value);
@@ -102,6 +104,7 @@ pub fn _run() {
         println!("Valor alterado na função: {} -> Endereço: {:p}", value, &value);
     }
     println!("Valor original alterado após função: {} -> Endereço: {:p}", start_value, &start_value);
+    separator();
 
 
     // REBORROWING
@@ -109,7 +112,7 @@ pub fn _run() {
     // diretamente para a função, re-emprestamos uma referência mutável já existente.
     // O Rust faz um re-empréstimo temporário implícito, o que impede que a posse (ownership) da
     // referência seja movida, permitindo reutilizar o valor da variável após a função terminar.
-    println!("\n< RE-BORROWING > ");
+    topic("RE-BORROWING");
 
     let mut og_value: i32 = 250;
     println!("Valor original: {} -> Endereço: {:p}", og_value, &og_value);
@@ -125,5 +128,5 @@ pub fn _run() {
     }
     // println!("Valor original alterado após função: {} -> Endereço: {:p}", og_value, &og_value);
     println!("Valor emprestado alterado após função: {} -> Endereço: {:p}", borrowed_value, borrowed_value);
-
+    separator();
 }

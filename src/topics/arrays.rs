@@ -1,8 +1,8 @@
-pub fn _run() {
-    print!("
-        |-----[         ARRAYS         ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
 
+pub fn run() {
+    title("ARRAYS");
+    separator();
     /*
      * ARRAYS
      *
@@ -25,9 +25,10 @@ pub fn _run() {
     for n in a1 {
         println!("Loop: {}", n);
     }
+    separator();
 
     for n in a1.iter() {
         println!("Loop com iter(): {}", n);
     }
-
+    separator();
 }

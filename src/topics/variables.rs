@@ -1,8 +1,8 @@
-pub fn _run() {
-    print!("
-        |-----[        VARIABLES       ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
 
+pub fn run() {
+    title("VARIABLES");
+    separator();
     /*
      * VARABLES
      * PS: variáveis criadas com underscore no início, ignoram a condição de "unused"

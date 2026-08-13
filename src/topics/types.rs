@@ -1,7 +1,7 @@
-pub fn _run() {
-    print!("
-        |-----[          TYPES         ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
+
+pub fn run() {
+    title("TYPES");
 
     print!(
 "

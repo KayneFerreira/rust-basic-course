@@ -1,55 +1,65 @@
-pub fn _run() {
-    print!("
-        |-----[          LOOPS         ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
 
-     // WHILE LOOPS
-     let mut counter = 0;
-     while counter < 5 {
-         println!("Counter: {}", counter);
-         counter += 1;
-     }
+pub fn run() {
+    title("LOOPS");
+    separator();
 
-
-     // WHILE LET
-     // Apesar de parecer que o método se assemelha ao laço for each, existe
-     // uma vantagem ao usar esta abordagem. Aqui é possível percorrer a
-     // lista enquanto os itens são removidos da mesma, possibilitando a
-     // liberação da memória;
-     let mut items = vec![1, 2, 3, 4, 5];
-
-     while let Some(item) = items.pop() {
-         println!("Processing: {}", item);
-     }
+    // WHILE LOOPS
+    let mut counter = 0;
+    while counter < 5 {
+        println!("Counter: {}", counter);
+        counter += 1;
+    }
+    separator();
 
 
-     // LOOPS
-     // Substitui o laço "while (true)"
-     let condition = true;
-     loop {
-         if condition { break; }
-     }
+    // WHILE LET
+    // Apesar de parecer que o método se assemelha ao laço for each, existe
+    // uma vantagem ao usar esta abordagem. Aqui é possível percorrer a
+    // lista enquanto os itens são removidos da mesma, possibilitando a
+    // liberação da memória;
+    let mut items = vec![1, 2, 3, 4, 5];
+
+    while let Some(item) = items.pop() {
+        println!("Processing: {}", item);
+    }
+    separator();
 
 
-     // FOR LOOPS
-     for i in 1..5 {    // exclui ultimo loop (5)
-         println!("1st LOOP INDEX: {}", i);
-     }
+    // LOOPS
+    // Substitui o laço "while (true)"
+    let condition = true;
+    loop {
+        if condition {
+            break;
+        }
+    }
 
-     for i in 1..=5 {   // inclui ultimo loop (5)
-         println!("2nd LOOP INDEX: {}", i);
-     }
+    // FOR LOOPS
+    for i in 1..5 {
+        // exclui ultimo loop (5)
+        println!("1st LOOP INDEX: {}", i);
+    }
+    separator();
 
-     let fruit_list = vec!["Apple", "Banana", "Durian"];
+    for i in 1..=5 {
+        // inclui ultimo loop (5)
+        println!("2nd LOOP INDEX: {}", i);
+    }
+    separator();
 
-     for fruit in fruit_list {
-         println!("{}", fruit);
-     }
+    let fruit_list = vec!["Apple", "Banana", "Durian"];
 
-     let cars = vec!["Corvette", "Viper", "Supra"];
+    for fruit in fruit_list {
+        println!("{}", fruit);
+    }
+    separator();
 
-     cars.iter().for_each(|fruit| {     // metodo alternativo (opcional)
-         println!("{}", fruit);
-     });
+    let cars = vec!["Corvette", "Viper", "Supra"];
 
+    cars.iter().for_each(|fruit| {
+        // metodo alternativo (opcional)
+        println!("{}", fruit);
+    });
+    separator();
 }

@@ -1,7 +1,8 @@
-pub fn _run() {
-    print!("
-        |-----[          VECS          ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
+
+pub fn run() {
+    title("VECS");
+    separator();
 
     // VECTORS (ARRAY LISTS)
     let mut _v1: Vec<i32> = Vec::new();   // novo vetor vazio
@@ -20,6 +21,7 @@ pub fn _run() {
     for x in &v2 {  // itera sobre as referencias do vetor
         println!("Iteração: {}" ,x);
     }
+    separator();
 
     println!("Vetor vazio: {}", v2.is_empty());
     println!("Tamanho do vetor: {}", v2.len());
@@ -28,4 +30,5 @@ pub fn _run() {
     println!("Limpando vetor...");
 
     println!("Vetor vazio: {}", v2.is_empty());
+    separator();
 }

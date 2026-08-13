@@ -1,7 +1,8 @@
-pub fn _run() {
-    print!("
-        |-----[         TUPLES         ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
+
+pub fn run() {
+    title("TUPLES");
+    separator();
 
     /*
      * TUPLES
@@ -32,5 +33,5 @@ pub fn _run() {
     println!("Acesso 1: {}", tuple.0.0);
     println!("Acesso 2: {}", (tuple.0).1);  // método de acesso alternativo
     println!("Acesso 3: {}", tuple.1);
-
+    separator();
 }

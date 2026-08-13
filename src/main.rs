@@ -1,53 +1,52 @@
 mod topics;
+mod utils;
 
 use std::io;
+use crate::topics::*;
+use crate::utils::tools::*;
 
-fn _start(opt: u8) {
-    match opt {
-        1 => topics::types::_run(),
-        2 => topics::variables::_run(),
-        3 => topics::conditionals::_run(),
-        4 => topics::loops::_run(),
-        5 => topics::ownership_borrowing::_run(),
-        6 => topics::strings::_run(),
-        7 => topics::tuples::_run(),
-        8 => topics::arrays::_run(),
-        9 => topics::vecs::_run(),
-        10 => topics::hash_maps::_run(),
-        11 => topics::structs::_run(),
-        12 => topics::traits::_run(),
-        13 => topics::enums::_run(),
-        14 => topics::option_result::_run(),
-        _ => println!("Opção inválida! "),
-    }
+macro_rules! define_topics {
+    ($( $num:expr => $name:expr => $func:expr ),* $(,)?) => {
+        fn start(opt: u8) {
+            match opt {
+                $( $num => $func(), )*
+                _ => println!("Opção inválida!"),
+            }
+        }
+
+        fn options_menu() {
+            line_skip();
+            println!("\t| ==========================");
+            $( println!("\t|  {}. {}", $num, $name); )*
+            println!("\t| ==========================");
+        }
+    };
 }
 
 
-fn _options_menu() {
-    print!("
-    | ==========================
-    |  1. Types
-    |  2. Variables
-    |  3. Conditionals
-    |  4. Loops
-    |  5. Ownership/Borrowing
-    |  6. Strings
-    |  7. Tuples
-    |  8. Arrays
-    |  9. Vecs
-    |  10. Hash Maps
-    |  11. Structs
-    |  12. Traits
-    |  13. Enums
-    |  14. Option/Result
-    | ==========================
-    ");
+define_topics! {
+    1  => "Types"                   => types::run,
+    2  => "Variables"               => variables::run,
+    3  => "Conditionals"            => conditionals::run,
+    4  => "Loops"                   => loops::run,
+    5  => "Ownership/Borrowing"     => ownership_borrowing::run,
+    6  => "Strings"                 => strings::run,
+    7  => "Tuples"                  => tuples::run,
+    8  => "Arrays"                  => arrays::run,
+    9  => "Vecs"                    => vecs::run,
+    10 => "Hash Maps"               => hash_maps::run,
+    11 => "Structs"                 => structs::run,
+    12 => "Impl"                    => struct_impls::run,
+    13 => "Traits"                  => traits::run,
+    14 => "Enums"                   => enums::run,
+    15 => "Destructuring"           => destructuring::run,
+    16 => "Option/Result"           => option_result::run,
 }
 
 
-fn _input_option() {
+fn input_option() {
 
-    _options_menu();
+    options_menu();
     let input = io::stdin();
 
     println!("\nSelecione um item do menu > ");
@@ -56,25 +55,10 @@ fn _input_option() {
     input.read_line(&mut opt).expect("Falha na leitura!");
     let opt: u8 = opt.trim().parse().expect("Insira uma opção válida!");
 
-    _wrapper(opt);
-}
-
-
-fn _wrapper(opt: u8) {
-    print!("\x1B[2J\x1B[1;1H");     // Limpa a tela e move o cursor para o topo
-    print!("
-        |------------------------------------|
-        |---<[       MODULE .START      ]>---|"
-        );
-    _start(opt);
-    print!("
-        |------------------------------------|
-        |---<[        MODULE .END       ]>---|
-        |------------------------------------|
-        ");
+    wrapper(start, opt);
 }
 
 
 fn main() {
-    _input_option();
+    input_option();
 }

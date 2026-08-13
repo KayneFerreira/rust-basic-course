@@ -9,6 +9,8 @@ pub mod arrays;
 pub mod vecs;
 pub mod hash_maps;
 pub mod structs;
+pub mod struct_impls;
 pub mod traits;
 pub mod enums;
+pub mod destructuring;
 pub mod option_result;

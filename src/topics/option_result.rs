@@ -1,7 +1,8 @@
-pub fn _run() {
-    print!("
-        |-----[     OPTION / RESULT    ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
+
+pub fn run() {
+    title("OPTION / RESULT");
+    separator();
 
     // OPTION-RESULT
     /*
@@ -12,7 +13,6 @@ pub fn _run() {
 
     // OPTION
     // Usado quando algo pode ser opcional. Substitui o conceito de null.
-    //
     fn divide(numerator: f32, denominator: f32) -> Option<f32> {
         if denominator == 0.0 {
             None   // ausencia de valor
@@ -23,32 +23,33 @@ pub fn _run() {
 
     let res = divide(10.0, 2.0);
     match res {
-        Some(value) => println!("Result: {}", value),
-        None => println!("Cannot divide by zero."),
+        Some(value) => println!("Resultado: {}", value),
+        None => println!("Não pode dividir por zero."),
     }
+    separator();
 
 
     // RESULT
     // Usado para operações que podem falhar e é preciso saber o motivo.
-    //
     fn read_file(path: &str) -> Result<String, String> {
-        if path == "config.txt" {
-            Ok(String::from("File contents..."))
+        if path == "file.txt" {
+            Ok(String::from("Conteúdo do arquivo..."))
         } else {
-            Err(String::from("File not found."))
+            Err(String::from("Arquivo não encontrado."))
         }
     }
+    separator();
+
 
     // metodo de tratamento para contornar o problema (fallback)
-    let content = match read_file("test.txt") {
+    let content = match read_file("wrong.txt") {
         Ok(text) => text,
-        Err(_) => String::from("File not found...the process will be skipped."),
+        Err(_) => String::from("Arquivo não encontrado...O processo será ignorado."),
     };
-    println!("Test: {}", content);
+    println!("Teste: {}", content);
 
     // método de tratamento para encerrar o programa (panic!)
-    let content = read_file("test.txt")
-        .expect("The file or path does not exists. Please provide a existing one.");
-    println!("Test: {}", content);
-
+    let content = read_file("wrong.txt")
+        .expect("O caminho ou arquivo não existe. Favor inserir um arquivo válido.");
+    println!("Teste: {}", content);
 }

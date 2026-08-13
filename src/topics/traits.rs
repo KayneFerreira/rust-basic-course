@@ -1,7 +1,7 @@
-pub fn _run() {
-    print!("
-        |-----[         TRAITS         ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
+
+pub fn run() {
+    title("TRAITS");
 
     // TRAITS (POLYMORPHISM)
     /*
@@ -13,24 +13,27 @@ pub fn _run() {
     }
 
     struct Cat;
-    struct Dog;
+    struct Duck;
 
     impl Comm for Cat {
         fn make_sound(&self) -> String {
-            String::from("Meow!")
+            String::from("Cat says: Meow!")
         }
     }
 
-    impl Comm for Dog {
+    impl Comm for Duck {
         fn make_sound(&self) -> String {
-            String::from("Bark!!!")
+            String::from("Duck says: Quack!!!")
         }
     }
 
     let gato = Cat;
-    let dogo = Dog;
+    let dogo = Duck;
 
+    separator();
+    topic("TRAITS TEST");
     println!("{}", gato.make_sound());
     println!("{}", dogo.make_sound());
 
+    separator();
 }

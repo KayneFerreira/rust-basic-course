@@ -1,24 +1,25 @@
-pub fn _run() {
-    print!("
-        |-----[         STRINGS        ]-----|
-        |------------------------------------|\n\n");
+use crate::utils::tools::*;
 
-            /* --------------------------------------------------------------------------------
-            * STRINGS
-            *
-            * Existem basicamente duas formas de utilizar strings em Rust:
-            *
-            * - String Slices (&str): São referências imutáveis a uma sequência de texto UTF-8.
-            * Quando literais (ex: "texto"), os dados ficam na memória estática do binário,
-            * e apenas o ponteiro fica na stack. São extremamente rápidas e eficientes, mas
-            * têm tamanho fixo. Podem gerar novas strings via macro format!();
-            *
-            * - Dynamic String (String): É um tipo expansível guardado na memória heap (embora
-            * seu ponteiro, tamanho e capacidade fiquem na stack). É mais verbosa e possui um
-            * pequeno custo de alocação, mas é totalmente mutável e dinâmica, oferecendo
-            * métodos nativos como push(), pop(), insert() e clone();
-            * --------------------------------------------------------------------------------
-            */
+pub fn run() {
+    title("STRINGS");
+    separator();
+
+    /* --------------------------------------------------------------------------------
+    * STRINGS
+    *
+    * Existem basicamente duas formas de utilizar strings em Rust:
+    *
+    * - String Slices (&str): São referências imutáveis a uma sequência de texto UTF-8.
+    * Quando literais (ex: "texto"), os dados ficam na memória estática do binário,
+    * e apenas o ponteiro fica na stack. São extremamente rápidas e eficientes, mas
+    * têm tamanho fixo. Podem gerar novas strings via macro format!();
+    *
+    * - Dynamic String (String): É um tipo expansível guardado na memória heap (embora
+    * seu ponteiro, tamanho e capacidade fiquem na stack). É mais verbosa e possui um
+    * pequeno custo de alocação, mas é totalmente mutável e dinâmica, oferecendo
+    * métodos nativos como push(), pop(), insert() e clone();
+    * --------------------------------------------------------------------------------
+    */
 
     // CHARS
     let _c1: char = 'a';
@@ -30,14 +31,15 @@ pub fn _run() {
     let s1: String = String::from("Dynamic String");
     let s2: String = s1.clone();
 
-    println!("String s1: {} -> Referência: {:p}", s1, &s1);
-    println!("String s2: {} -> Referência: {:p}", s2, &s2);
+    println!("String s1: {} -> Ref: {:p}", s1, &s1);
+    println!("String s2: {} -> Ref: {:p}", s2, &s2);
 
     let s1: String = String::from("");
     let s2: String = s1;    // borowing
 
-    // println!("String s1: {} -> Referência: {:p}", s1, &s1);
-    println!("String s2: {} -> Referência: {:p}", s2, &s2);
+    // println!("String s1: {} -> Ref: {:p}", s1, &s1);
+    println!("String s2: {} -> Ref: {:p}", s2, &s2);
+    separator();
 
 
     // STRING BUILDER
@@ -46,6 +48,7 @@ pub fn _run() {
     s1 = s1 + ", s1 + &str";
     s1.push_str(" and with push_str()");
     println!("{}", s1);
+    separator();
 
 
     // STATIC STRINGS
@@ -68,20 +71,22 @@ pub fn _run() {
     let og_string = String::from("Rust is amazing!");
     let substring = &og_string[0..4];
 
-    println!("String original: {} -> Referência: {:p}", og_string, &og_string);
-    println!("Substring: {} -> Referência: {:p}", substring, substring);
+    println!("String original: {} -> Ref: {:p}", og_string, &og_string);
+    println!("Substring: {} -> Ref: {:p}", substring, substring);
+    separator();
 
 
     // STRING TO SLICE
     let s1 = String::from("String to slice usando as_str()");
     let reference_to_s1: &str = s1.as_str();
-    println!("s1 (String): {} -> Referência: {:p}", s1, &s1);
-    println!("s1 (referencia &str): {} -> Referência: {:p}", reference_to_s1, &reference_to_s1);
+    println!("s1 (String): {} -> Ref: {:p}", s1, &s1);
+    println!("s1 (ref &str): {} -> Ref: {:p}", reference_to_s1, &reference_to_s1);
 
     let s2 = String::from("String to slice usando Deref Coercion");
     let reference_to_s2: &str = &s2;
-    println!("s2 (String): {} -> Referência: {:p}", s2, &s2);
-    println!("s2 (referencia &str): {} -> Referência: {:p}", reference_to_s2, &reference_to_s2);
+    println!("s2 (String): {} -> Ref: {:p}", s2, &s2);
+    println!("s2 (ref &str): {} -> Ref: {:p}", reference_to_s2, &reference_to_s2);
+    separator();
 
 
     // SLICE TO STRING

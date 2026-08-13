@@ -1,11 +1,10 @@
+use crate::utils::tools::*;
+
 #[allow(unused)]
-pub fn _run() {
-    print!("
-        |-----[          ENUMS         ]-----|
-        |------------------------------------|\n\n");
+pub fn run() {
+    title("ENUMS");
 
     // SIMPLE ENUMS
-    //
     enum Directions {
         North,
         South,
@@ -15,7 +14,6 @@ pub fn _run() {
 
 
     // ENUMS WITH DATA FORMAT
-    //
     enum Message {
         Exit,                       // no data
         Move { x: i32, y: i32 },    // unamed struct
@@ -24,10 +22,10 @@ pub fn _run() {
     }
 
 
-    // CONTROL
-    //
+    // CONTROL (PATTERN MATCHING)
     // let msg = Message::Exit;
     // let msg = Message::Move { x: 13, y: 27 };
+    topic("EMUMS TEST");
     let msg = Message::Write(String::from("Hello"));
 
     match msg {
@@ -36,4 +34,5 @@ pub fn _run() {
         Message::Write(text) => println!("Text: {}", text),
         _ => (),
     }
+
 }
